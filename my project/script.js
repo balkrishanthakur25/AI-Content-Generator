@@ -1,5 +1,5 @@
 const API_KEY = "AIzaSyBJ6QjNvUlM95CeAEDGQCvP1S5xuYNoknE";
-const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
 
 const tools = {
   ask: {
@@ -96,6 +96,7 @@ async function askAI(text) {
   if (!response.ok) {
     const errorData = await response.json().catch(() => null);
     const message =
+  
       errorData?.error?.message ||
       `Request failed with status ${response.status}.`;
     throw new Error(message);
@@ -106,7 +107,6 @@ async function askAI(text) {
   const parts = data.candidates?.[0]?.content?.parts || [];
   const result = parts
     .map((part) => part.text)
-    .filter(Boolean)
     .join("");
 
   return result || "No response received.";
@@ -114,7 +114,8 @@ async function askAI(text) {
 
 async function send() {
   const text = input.value.trim();
-  if (!text) return;
+  if (!text) 
+    return window.alert("Please enter a message.");
 
   addMessage(text, "user");
   input.value = "";
@@ -153,5 +154,3 @@ input.addEventListener("keydown", (event) => {
 
 updateHeader();
 render();
-
-
